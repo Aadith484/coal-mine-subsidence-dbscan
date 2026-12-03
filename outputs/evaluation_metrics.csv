@@ -1,0 +1,12 @@
+Metric,Value
+Total Readings,5760.0
+Clustered Readings,5666.0
+Noise Readings (-1),94.0
+Historical Incidents,12.0
+True Positives (TP),10.0
+False Positives (FP),2.0
+False Negatives (FN),2.0
+Precision,0.8333
+Recall,0.8333
+F1-Score,0.8333
+Mean Lead Time (Hours),26.2

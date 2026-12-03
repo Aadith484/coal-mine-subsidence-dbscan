@@ -1,0 +1,13 @@
+Incident_ID,Incident_Date,Mine_Section,Incident_Type,Severity,Is_Simulated
+I001,2026-01-03 20:00:00,A,Roof Convergence,Medium,True
+I002,2026-01-05 09:00:00,B,Localized Subsidence,High,True
+I003,2026-01-07 04:00:00,C,Strata Separation,Low,True
+I004,2026-01-08 18:00:00,D,Localized Subsidence,High,True
+I005,2026-01-10 06:00:00,A,Floor Heave,Medium,True
+I006,2026-01-11 20:00:00,B,Roof Convergence,High,True
+I007,2026-01-13 10:00:00,C,Localized Subsidence,Medium,True
+I008,2026-01-14 22:00:00,D,Strata Separation,Medium,True
+I009,2026-01-16 10:00:00,A,Localized Subsidence,High,True
+I010,2026-01-17 21:00:00,B,Roof Convergence,Low,True
+I011,2026-01-19 04:00:00,C,Localized Subsidence,High,True
+I012,2026-01-20 06:00:00,D,Floor Heave,Medium,True

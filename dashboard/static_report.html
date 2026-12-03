@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Coal Mine Monitoring System — DBSCAN Final Results</title>
+<style>
+  body { font-family: 'Segoe UI', system-ui, sans-serif; margin: 0; background: #0f172a; color: #e2e8f0; }
+  .wrap { max-width: 1220px; margin: 0 auto; padding: 24px; }
+  .banner { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 20px; margin-bottom: 18px; }
+  .pill { display: inline-block; background: rgba(249,115,22,0.18); color: #fdba74; border: 1px solid #f97316; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; margin-bottom: 18px; }
+  .kpi { background: #1e293b; border: 1px solid #334155; border-radius: 10px; padding: 14px; }
+  .kpi span { display: block; font-size: 12px; color: #94a3b8; text-transform: uppercase; }
+  .kpi strong { font-size: 24px; color: #fff; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(480px, 1fr)); gap: 16px; margin-bottom: 18px; }
+  .card { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 16px; }
+  .card img { width: 100%; border-radius: 8px; background: white; }
+  .data-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .data-table th, .data-table td { padding: 8px 10px; border-bottom: 1px solid #334155; text-align: left; }
+  .data-table th { color: #94a3b8; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="banner">
+    <span class="pill">SIMULATED ACADEMIC PROTOTYPE — NOT FOR LIVE MINE SAFETY</span>
+    <h1>Coal Mine Monitoring System: DBSCAN Subsidence Pattern Analysis</h1>
+    <p style="color:#94a3b8;margin:0;">Aadith Krishna C (Reg. 12414748, Roll 5) &bull; Guide: Dr. Bhupinder Singh &bull; LPU</p>
+  </div>
+  <div class="kpis">
+    <div class="kpi"><span>Total Readings</span><strong>5,760</strong></div>
+    <div class="kpi"><span>Clustered Readings</span><strong>5,666</strong></div>
+    <div class="kpi"><span>Noise Readings (-1)</span><strong>94</strong></div>
+    <div class="kpi"><span>Precision</span><strong>83.3%</strong></div>
+    <div class="kpi"><span>Recall</span><strong>83.3%</strong></div>
+    <div class="kpi"><span>F1-Score</span><strong>83.3%</strong></div>
+  </div>
+  <div class="grid">
+    <div class="card"><h3>DBSCAN Clusters vs. Noise</h3><img src="../graphs/cluster_plot.png" /></div>
+    <div class="card"><h3>Incident Validation Timeline</h3><img src="../graphs/incident_comparison.png" /></div>
+    <div class="card"><h3>Ground Movement Trend</h3><img src="../graphs/movement_plot.png" /></div>
+    <div class="card"><h3>Rock Strain Trend</h3><img src="../graphs/strain_plot.png" /></div>
+  </div>
+  <div class="grid">
+    <div class="card"><h3>Evaluation Metrics</h3><table border="1" class="dataframe data-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Metric</th>
+      <th>Value</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Total Readings</td>
+      <td>5760.0000</td>
+    </tr>
+    <tr>
+      <td>Clustered Readings</td>
+      <td>5666.0000</td>
+    </tr>
+    <tr>
+      <td>Noise Readings (-1)</td>
+      <td>94.0000</td>
+    </tr>
+    <tr>
+      <td>Historical Incidents</td>
+      <td>12.0000</td>
+    </tr>
+    <tr>
+      <td>True Positives (TP)</td>
+      <td>10.0000</td>
+    </tr>
+    <tr>
+      <td>False Positives (FP)</td>
+      <td>2.0000</td>
+    </tr>
+    <tr>
+      <td>False Negatives (FN)</td>
+      <td>2.0000</td>
+    </tr>
+    <tr>
+      <td>Precision</td>
+      <td>0.8333</td>
+    </tr>
+    <tr>
+      <td>Recall</td>
+      <td>0.8333</td>
+    </tr>
+    <tr>
+      <td>F1-Score</td>
+      <td>0.8333</td>
+    </tr>
+    <tr>
+      <td>Mean Lead Time (Hours)</td>
+      <td>26.2000</td>
+    </tr>
+  </tbody>
+</table></div>
+    <div class="card"><h3>Historical Incident Validation</h3><table border="1" class="dataframe data-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Incident_ID</th>
+      <th>Mine_Section</th>
+      <th>Incident_Date</th>
+      <th>Severity</th>
+      <th>Matched_Alert_ID</th>
+      <th>Alert_Start</th>
+      <th>Lead_Time_Hours</th>
+      <th>Status</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>I001</td>
+      <td>A</td>
+      <td>2026-01-03 20:00:00</td>
+      <td>Medium</td>
+      <td>A001</td>
+      <td>2026-01-02 18:00:00</td>
+      <td>26.0</td>
+      <td>TP (Preceded by Alert)</td>
+    </tr>
+    <tr>
+      <td>I002</td>
+      <td>B</td>
+      <td>2026-01-05 09:00:00</td>
+      <td>High</td>
+      <td>A004</td>
+      <td>2026-01-03 23:00:00</td>
+      <td>34.0</td>
+      <td>TP (Preceded by Alert)</td>
+    </tr>
+    <tr>
+      <td>I003</td>
+      <td>C</td>
+      <td>2026-01-07 04:00:00</td>
+      <td>Low</td>
+      <td>A008</td>
+      <td>2026-01-06 11:00:00</td>
+      <td>17.0</td>
+      <td>TP (Preceded by Alert)</td>
+    </tr>
+    <tr>
+      <td>I004</td>
+      <td>D</td>
+      <td>2026-01-08 18:00:00</td>
+      <td>High</td>
+      <td>A010</td>
+      <td>2026-01-07 12:00:00</td>
+      <td>30.0</td>
+      <td>TP (Preceded by Alert)</td>
+    </tr>
+    <tr>
+      <td>I005</td>
+      <td>A</td>
+      <td>2026-01-10 06:00:00</td>
+      <td>Medium</td>
+      <td>A002</td>
+      <td>2026-01-09 08:00:00</td>
+      <td>22.0</td>
+      <td>TP (Preceded by Alert)</td>
+    </tr>
+    <tr>
+      <td>I006</td>
+      <td>B</td>
+      <td>2026-01-11 20:00:00</td>
+      <td>High</td>
+      <td>A006</td>
+      <td>2026-01-10 12:00:00</td>
+      <td>32.0</td>
+      <td>TP (Preceded by Alert)</td>
+    </tr>
+    <tr>
+      <td>I007</td>
+      <td>C</td>
+      <td>2026-01-13 10:00:00</td>
+      <td>Medium</td>
+      <td>--</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>FN (Missed Incident)</td>
+    </tr>
+    <tr>
+      <td>I008</td>
+      <td>D</td>
+      <td>2026-01-14 22:00:00</td>
+      <td>Medium</td>
+      <td>A011</td>
+      <td>2026-01-13 22:00:00</td>
+      <td>24.0</td>
+      <td>TP (Preceded by Alert)</td>
+    </tr>
+    <tr>
+      <td>I009</td>
+      <td>A</td>
+      <td>2026-01-16 10:00:00</td>
+      <td>High</td>
+      <td>A003</td>
+      <td>2026-01-15 07:00:00</td>
+      <td>27.0</td>
+      <td>TP (Preceded by Alert)</td>
+    </tr>
+    <tr>
+      <td>I010</td>
+      <td>B</td>
+      <td>2026-01-17 21:00:00</td>
+      <td>Low</td>
+      <td>--</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>FN (Missed Incident)</td>
+    </tr>
+    <tr>
+      <td>I011</td>
+      <td>C</td>
+      <td>2026-01-19 04:00:00</td>
+      <td>High</td>
+      <td>A009</td>
+      <td>2026-01-17 22:00:00</td>
+      <td>30.0</td>
+      <td>TP (Preceded by Alert)</td>
+    </tr>
+    <tr>
+      <td>I012</td>
+      <td>D</td>
+      <td>2026-01-20 06:00:00</td>
+      <td>Medium</td>
+      <td>A012</td>
+      <td>2026-01-19 10:00:00</td>
+      <td>20.0</td>
+      <td>TP (Preceded by Alert)</td>
+    </tr>
+    <tr>
+      <td>--</td>
+      <td>B</td>
+      <td>NaN</td>
+      <td>--</td>
+      <td>A005</td>
+      <td>2026-01-08 22:00:00</td>
+      <td>NaN</td>
+      <td>FP (Unmatched Alert)</td>
+    </tr>
+    <tr>
+      <td>--</td>
+      <td>C</td>
+      <td>NaN</td>
+      <td>--</td>
+      <td>A007</td>
+      <td>2026-01-04 05:00:00</td>
+      <td>NaN</td>
+      <td>FP (Unmatched Alert)</td>
+    </tr>
+  </tbody>
+</table></div>
+  </div>
+</div>
+</body>
+</html>
